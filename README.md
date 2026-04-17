@@ -4,10 +4,9 @@ This repository contains the code to send emails in bulk, this could be a market
 
 ## Tech Stack
 
-UI + Backend: Next.js
-Job Queue: BullMQ + Redis
-Worker: Node.js
-Storage: In-memory + SQLite
+| UI + Backend |   Job Queue    |  Worker  |     Storage     |
+|--------------|----------------|----------|-----------------|
+| Next.js      | BullMQ + Redis |  Node.js | In-Mem + SQLite |
 
 ## Design
 
@@ -73,13 +72,7 @@ Score = 100 - ((Complaint Rate**2) * (Weight factor of complaints)) - (Bounce Ra
 
 The complaint rate is squared to increase the penalty to the score, since email reputation is hard to gain and easy to lose.
 
-## Hosting the application
-
-SMTP host website: Ethreal
-    Since it is a POC, ethereal is being used to send emails using fake accounts to fake receipients. In real world, this part would be using Amazon SES or 
-Hosting app: Render
-
-### Personalised Email
+## Personalised Email
 
 In this application you can use the following patterns to replace the variables with the value:
 
@@ -94,3 +87,9 @@ If you want to give a personlised touch to every person, you can use the ai prom
 {{ai: prompt}}
 
 But be careful since there is a limit to the number of prompts, also the prompt should be perfect not to give anything else.
+
+## Hosting the application
+
+SMTP host website: Ethreal
+    Since it is a POC, ethereal is being used to send emails using fake accounts to fake receipients. In real world, this part would be using Amazon SES or 
+Hosting app: Render
