@@ -1,4 +1,4 @@
-import AttachmentCard from "../components/AttachmentCard";
+import AttachmentCard from "@/components/AttachmentCard";
 
 export default function Home() {
   return (

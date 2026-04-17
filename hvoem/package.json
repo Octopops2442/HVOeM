@@ -7,7 +7,7 @@
     "dev": "concurrently \"next dev\" \"npm run worker\"",
     "worker": "tsx queue/getWorker.tsx",
     "build": "next build",
-    "start": "next start",
+    "start": "concurrently \"next start\" \"npm run worker\"",
     "lint": "eslint"
   },
   "dependencies": {
