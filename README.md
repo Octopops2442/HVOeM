@@ -31,7 +31,7 @@ ReceiverEmail, Name, PhoneNumber, Company
 
 The CSV file should be in the follow format:
 
-SenderEmail, Domain
+SenderEmail, Domain, CreatedAt
 
 ### Structure of JSON object being stored in the queue
 
