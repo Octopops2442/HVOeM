@@ -65,10 +65,10 @@ const worker = new Worker("emailQueue", async job => {
         const domainBounceRate = (domainObj.bounced/domainObj.sent) || 0;
         const domainFailureRate = (domainObj.failed/domainObj.sent) || 0;
 
-        console.log("This is before the worker is processing email:");
-        console.log(emailObj);
-        console.log("This is before the worker is processing domain:");
-        console.log(domainObj);
+        // console.log("This is before the worker is processing email:");
+        // console.log(emailObj);
+        // console.log("This is before the worker is processing domain:");
+        // console.log(domainObj);
 
         emailObj.score = getScore(emailObj, emailObj.score);
         domainObj.score = getDomainScore(domainObj, domainObj.score);
@@ -77,10 +77,10 @@ const worker = new Worker("emailQueue", async job => {
             emailObj = await getState(emailObj, complaintRate, bounceRate, failureRate, true);
             domainObj = await getState(domainObj, domainComplaintRate, domainBounceRate, domainFailureRate, false);
 
-            console.log("This is after the worker has done processing email:");
-            console.log(emailObj);
-            console.log("This is after the worker has processing domain:");
-            console.log(domainObj);
+            // console.log("This is after the worker has done processing email:");
+            // console.log(emailObj);
+            // console.log("This is after the worker has processing domain:");
+            // console.log(domainObj);
         } catch (error) {
             console.error("Error updating database:", error);
         }

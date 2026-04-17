@@ -78,3 +78,19 @@ The complaint rate is squared to increase the penalty to the score, since email 
 SMTP host website: Ethreal
     Since it is a POC, ethereal is being used to send emails using fake accounts to fake receipients. In real world, this part would be using Amazon SES or 
 Hosting app: Render
+
+### Personalised Email
+
+In this application you can use the following patterns to replace the variables with the value:
+
+{{Variable}}
+
+If you a variable given in the CSV is empty, use the following way to ensure an empty value doesn't get used:
+
+{{#if Variable}}........{{/if}}
+
+If you want to give a personlised touch to every person, you can use the ai prompt method:
+
+{{ai: prompt}}
+
+But be careful since there is a limit to the number of prompts, also the prompt should be perfect not to give anything else.

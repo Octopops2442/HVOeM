@@ -4,7 +4,7 @@ import { join } from 'path';
 import { ParseCSV } from '@/app/api/parseCSV';
 import { emailQueue } from '@/queue/queue';
 import { getEmail } from '@/app/api/getEmail';
-import replaceData from '@/app/api/replaceData';
+import { replaceData } from '@/app/api/replaceData';
 import { randomUUID } from 'crypto';
 import { redirect } from 'next/navigation';
 
@@ -26,8 +26,10 @@ export async function AddJob(formData: FormData) {
             return;
         }
     
-        const jobSubject = replaceData(subject as string, rcv);
-        const jobBody = replaceData(body as string, rcv);
+        const jobSubject = await replaceData(subject as string, rcv);
+        const jobBody = await replaceData(body as string, rcv);
+
+        console.log("The body: ", jobBody);
 
         await emailQueue.add("sendEmail", {
             to: rcv.ReceiverEmail,
